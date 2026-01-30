@@ -1,0 +1,59 @@
+# Fișiere de configurare locale
+.env
+.env.local
+
+# IDE și editoare
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+
+# Fișiere temporare
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+.*.swp
+
+# Logs
+*.log
+error_log
+debug.log
+
+# Cache
+cache/
+tmp/
+
+# Vendor (dacă se folosește Composer)
+vendor/
+
+# Node modules (dacă se folosește npm)
+node_modules/
+
+# Fișiere de test
+test*.php
+*test.php
+check*.php
+debug*.php
+temp*.php
+
+# Backup-uri
+backup/
+*.sql.bak
+*.sql.gz
+
+# OS generated files
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Upload-uri utilizatori (doar dacă ai folder de upload)
+uploads/*
+!uploads/.gitkeep
+
+# Documentație temporară
+*TEMP*.md
+*TODO*.md
+CLEANUP-REPORT.md

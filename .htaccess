@@ -1,0 +1,55 @@
+# .htaccess - URL Rewriting (Optional)
+
+# Force UTF-8 encoding for all files
+AddDefaultCharset UTF-8
+<IfModule mod_mime.c>
+    AddCharset UTF-8 .html .css .js .xml .json .rss .atom .php
+</IfModule>
+
+# Enable Rewrite Engine
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /SnowInfo/
+
+    # Redirecționează requesturi fără index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+</IfModule>
+
+# Securitate - Blochează accesul la fișiere sensibile
+<FilesMatch "\.(env|sql|md)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Headers de securitate
+<IfModule mod_headers.c>
+    # Preveniți MIME type sniffing
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Previniți clickjacking
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    # XSS Protection
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Compression - Gzip
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
+</IfModule>
+
+# Browser Caching
+<IfModule mod_expires.c>
+    ExpiresActive On
+
+    # Cache images 1 month
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+
+    # Cache CSS and JS 2 weeks
+    ExpiresByType text/css "access plus 2 weeks"
+    ExpiresByType application/javascript "access plus 2 weeks"
+</IfModule>
