@@ -1,19 +1,18 @@
 <?php
-header('Content-Type: text/html; charset=utf-8');
-if (function_exists('mb_internal_encoding')) {
-    mb_internal_encoding('UTF-8');
-}
+/**
+ * Pagină Profil Utilizator
+ * Afișează informații despre contul utilizatorului autentificat
+ */
+
+// Încărcare dependențe și configurare
+require_once __DIR__ . '/../src/bootstrap.php';
 
 $pageTitle = 'Profil';
-include __DIR__ . '/../src/config/database.php';
-include __DIR__ . '/../src/models/User.php';
-
-$currentUser = User::getCurrentUser();
+$currentUser = getCurrentUser();
 
 // Dacă utilizatorul nu este logat, redirecționează
 if (!$currentUser) {
-    header('Location: ' . SITE_URL . '/views/login.php');
-    exit;
+    redirect(SITE_URL . '/views/login.php');
 }
 ?>
 

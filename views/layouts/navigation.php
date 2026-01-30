@@ -1,8 +1,11 @@
 <?php
-header('Content-Type: text/html; charset=utf-8');
-mb_internal_encoding('UTF-8');
+/**
+ * Layout: Navigation
+ * Meniu de navigare principal (navbar)
+ */
 
-$currentUser = User::getCurrentUser();
+// Obține utilizatorul curent dacă există
+$currentUser = getCurrentUser();
 ?>
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">

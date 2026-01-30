@@ -1,11 +1,12 @@
 <?php
 /**
  * Index.php - Entry Point
- * Redirecționează la home.php
+ * Punct de intrare principal al aplicației
+ * Redirecționează către pagina home
  */
 
-require_once __DIR__ . '/src/config/database.php';
+// Încărcare dependențe și configurare
+require_once __DIR__ . '/src/bootstrap.php';
 
 // Redirecționează la pagina home
-header('Location: ' . SITE_URL . '/views/home.php');
-exit;
+redirect(SITE_URL . '/views/home.php');

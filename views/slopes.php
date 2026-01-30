@@ -1,22 +1,22 @@
 <?php
-header('Content-Type: text/html; charset=utf-8');
-if (function_exists('mb_internal_encoding')) {
-    mb_internal_encoding('UTF-8');
-}
+/**
+ * Pagină Listă Pârtii
+ * Afișează toate pârtiile cu posibilitate de filtrare
+ */
+
+// Încărcare dependențe și configurare
+require_once __DIR__ . '/../src/bootstrap.php';
 
 $pageTitle = 'Pârtii';
-include __DIR__ . '/../src/config/database.php';
-include __DIR__ . '/../src/models/User.php';
-include __DIR__ . '/../src/models/Slope.php';
-
 $slope = new Slope($pdo);
-$currentUser = User::getCurrentUser();
+$currentUser = getCurrentUser();
 
-// Filtrare
+// Procesare filtre din URL
 $difficulty = $_GET['difficulty'] ?? null;
 $status = $_GET['status'] ?? null;
 $location = $_GET['location'] ?? null;
 
+// Obține pârtiile filtrate sau toate
 if ($difficulty || $status || $location) {
     $slopes = $slope->filterSlopes($difficulty, $status, $location);
 } else {

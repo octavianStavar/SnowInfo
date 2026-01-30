@@ -1,12 +1,15 @@
 <?php
-header('Content-Type: text/html; charset=utf-8');
-mb_internal_encoding('UTF-8');
+/**
+ * Action: Logout
+ * Deconectează utilizatorul și distruge sesiunea
+ */
 
-include __DIR__ . '/../../src/config/database.php';
-include __DIR__ . '/../../src/models/User.php';
+// Încărcare dependențe și configurare
+require_once __DIR__ . '/../../src/bootstrap.php';
 
+// Logout utilizator
 $user = new User($pdo);
-$result = $user->logout();
+$user->logout();
 
-header('Location: ' . SITE_URL . '/index.php');
-exit;
+// Redirecționare către pagina principală
+redirect(SITE_URL . '/index.php');

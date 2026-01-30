@@ -1,16 +1,15 @@
 <?php
-header('Content-Type: text/html; charset=utf-8');
-if (function_exists('mb_internal_encoding')) {
-    mb_internal_encoding('UTF-8');
-}
+/**
+ * Pagină Galerie
+ * Afișează toate imaginile din galerie
+ */
+
+// Încărcare dependențe și configurare
+require_once __DIR__ . '/../src/bootstrap.php';
 
 $pageTitle = 'Galerie';
-include __DIR__ . '/../src/config/database.php';
-include __DIR__ . '/../src/models/User.php';
-include __DIR__ . '/../src/models/Image.php';
-
 $image = new Image($pdo);
-$currentUser = User::getCurrentUser();
+$currentUser = getCurrentUser();
 
 // Obține imagini din galerie
 $galleryImages = $image->getGalleryImages();

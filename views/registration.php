@@ -1,24 +1,26 @@
 <?php
-header('Content-Type: text/html; charset=utf-8');
-if (function_exists('mb_internal_encoding')) {
-    mb_internal_encoding('UTF-8');
-}
+/**
+ * Pagină Înregistrare Utilizator
+ * Permite crearea unui cont nou în sistem
+ */
+
+// Încărcare dependențe și configurare
+require_once __DIR__ . '/../src/bootstrap.php';
 
 $pageTitle = 'Înregistrare';
-include __DIR__ . '/../src/config/database.php';
-include __DIR__ . '/../src/models/User.php';
-
 $error = '';
 $success = '';
 
+// Procesare formular la submit
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username = trim($_POST['username'] ?? '');
-    $email = trim($_POST['email'] ?? '');
+    // Colectare și curățare date din formular
+    $username = sanitize($_POST['username'] ?? '');
+    $email = sanitize($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
     $confirmPassword = $_POST['confirm_password'] ?? '';
-    $fullName = trim($_POST['full_name'] ?? '');
+    $fullName = sanitize($_POST['full_name'] ?? '');
 
-    // Validare
+    // Validare câmpuri
     if (empty($username) || empty($email) || empty($password) || empty($fullName)) {
         $error = 'Toate câmpurile sunt obligatorii';
     } elseif ($password !== $confirmPassword) {
@@ -26,6 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (strlen($password) < 6) {
         $error = 'Parola trebuie să aibă minim 6 caractere';
     } else {
+        // Înregistrare utilizator
         $user = new User($pdo);
         $result = $user->register($username, $email, $password, $fullName);
 

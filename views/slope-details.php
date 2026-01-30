@@ -1,33 +1,32 @@
 <?php
-header('Content-Type: text/html; charset=utf-8');
-if (function_exists('mb_internal_encoding')) {
-    mb_internal_encoding('UTF-8');
-}
+/**
+ * Pagină Detalii Pârtie
+ * Afișează informații complete despre o anumită pârtie
+ */
+
+// Încărcare dependențe și configurare
+require_once __DIR__ . '/../src/bootstrap.php';
 
 $pageTitle = 'Detalii Pârtie';
-include __DIR__ . '/../src/config/database.php';
-include __DIR__ . '/../src/models/User.php';
-include __DIR__ . '/../src/models/Slope.php';
-include __DIR__ . '/../src/models/Image.php';
-
 $slope = new Slope($pdo);
 $image = new Image($pdo);
-$currentUser = User::getCurrentUser();
+$currentUser = getCurrentUser();
 
+// Validare ID pârtie din URL
 $slopeId = $_GET['id'] ?? null;
 
 if (!$slopeId || !is_numeric($slopeId)) {
-    header('Location: ' . SITE_URL . '/views/slopes.php');
-    exit;
+    redirect(SITE_URL . '/views/slopes.php');
 }
 
+// Obține datele pârtiei
 $slopeData = $slope->getSlopeById($slopeId);
 
 if (!$slopeData) {
-    header('Location: ' . SITE_URL . '/views/slopes.php');
-    exit;
+    redirect(SITE_URL . '/views/slopes.php');
 }
 
+// Obține imaginile asociate pârtiei
 $images = $image->getImagesBySlope($slopeId);
 ?>
 

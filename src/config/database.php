@@ -53,15 +53,7 @@ try {
     die("Eroare conexiune bază de date: " . $e->getMessage());
 }
 
-// Sesiuni
-ini_set('session.name', $env['SESSION_NAME'] ?? 'SNOWINFO_SESSION');
-ini_set('session.gc_maxlifetime', $env['SESSION_TIMEOUT'] ?? 3600);
-
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
-// Constante globale
+// Constante globale (folosim $env din bootstrap.php dacă există)
 define('SITE_NAME', $env['SITE_NAME'] ?? 'SnowInfo');
 define('SITE_URL', $env['SITE_URL'] ?? 'http://localhost');
 define('ADMIN_EMAIL', $env['ADMIN_EMAIL'] ?? 'admin@snowinfo.local');

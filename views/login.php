@@ -1,29 +1,31 @@
 <?php
-header('Content-Type: text/html; charset=utf-8');
-if (function_exists('mb_internal_encoding')) {
-    mb_internal_encoding('UTF-8');
-}
+/**
+ * Pagină Login
+ * Autentificare utilizatori
+ */
+
+// Încărcare dependențe și configurare
+require_once __DIR__ . '/../src/bootstrap.php';
 
 $pageTitle = 'Login';
-include __DIR__ . '/../src/config/database.php';
-include __DIR__ . '/../src/models/User.php';
-
 $error = '';
-$currentUser = User::getCurrentUser();
+$currentUser = getCurrentUser();
 
 // Dacă utilizatorul este deja logat, redirecționează
 if ($currentUser) {
-    header('Location: ' . SITE_URL . '/index.php');
-    exit;
+    redirect(SITE_URL . '/index.php');
 }
 
+// Procesare formular la submit
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username = trim($_POST['username'] ?? '');
+    $username = sanitize($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
 
+    // Validare câmpuri
     if (empty($username) || empty($password)) {
         $error = 'Username și parolă sunt obligatorii';
     } else {
+        // Autentificare
         $user = new User($pdo);
         $result = $user->login($username, $password);
 

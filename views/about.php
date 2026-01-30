@@ -1,12 +1,13 @@
 <?php
-header('Content-Type: text/html; charset=utf-8');
-if (function_exists('mb_internal_encoding')) {
-    mb_internal_encoding('UTF-8');
-}
+/**
+ * Pagină Despre
+ * Informații despre platforma SnowInfo
+ */
+
+// Încărcare dependențe și configurare
+require_once __DIR__ . '/../src/bootstrap.php';
 
 $pageTitle = 'Despre';
-include __DIR__ . '/../src/config/database.php';
-include __DIR__ . '/../src/models/User.php';
 ?>
 
 <?php include __DIR__ . '/layouts/header.php'; ?>
