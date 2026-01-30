@@ -5,27 +5,27 @@
             <div class="row mb-4">
                 <div class="col-md-4">
                     <h5><?php echo SITE_NAME; ?></h5>
-                    <p class="text-muted">Informații actualizate despre pârtiile din România.</p>
+                    <p class="text-white">Informații actualizate despre pârtiile din România.</p>
                 </div>
                 <div class="col-md-4">
                     <h5>Linkuri Rapide</h5>
                     <ul class="list-unstyled">
-                        <li><a href="<?php echo SITE_URL; ?>/index.php" class="text-decoration-none text-muted">Home</a></li>
-                        <li><a href="<?php echo SITE_URL; ?>/views/slopes.php" class="text-decoration-none text-muted">Pârtii</a></li>
-                        <li><a href="<?php echo SITE_URL; ?>/views/gallery.php" class="text-decoration-none text-muted">Galerie</a></li>
-                        <li><a href="<?php echo SITE_URL; ?>/views/about.php" class="text-decoration-none text-muted">Despre</a></li>
+                        <li><a href="<?php echo SITE_URL; ?>/index.php" class="text-decoration-none text-white">Home</a></li>
+                        <li><a href="<?php echo SITE_URL; ?>/views/slopes.php" class="text-decoration-none text-white">Pârtii</a></li>
+                        <li><a href="<?php echo SITE_URL; ?>/views/gallery.php" class="text-decoration-none text-white">Galerie</a></li>
+                        <li><a href="<?php echo SITE_URL; ?>/views/about.php" class="text-decoration-none text-white">Despre</a></li>
                     </ul>
                 </div>
                 <div class="col-md-4">
                     <h5>Contact</h5>
-                    <p class="text-muted">
+                    <p class="text-white">
                         <i class="fas fa-envelope"></i> <?php echo ADMIN_EMAIL; ?><br>
                         <i class="fas fa-phone"></i> +40 XXX XXX XXX
                     </p>
                 </div>
             </div>
             <hr class="bg-secondary">
-            <div class="text-center text-muted">
+            <div class="text-center text-white">
                 <p>&copy; 2026 <?php echo SITE_NAME; ?>. Toate drepturile rezervate.</p>
                 <?php if ($_SERVER['HTTP_HOST'] === 'localhost' || strpos($_SERVER['HTTP_HOST'], '127.0.0.1') !== false): ?>
                     <p class="mt-2">
