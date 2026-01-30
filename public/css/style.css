@@ -9,6 +9,17 @@
     --info-color: #0dcaf0;
 }
 
+/* Card Styling */
+.card {
+    border: 1px solid #ddd !important;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15) !important;
+    transform: translateY(-2px);
+}
+
 /* Hero Section */
 .hero-section {
     position: relative;
