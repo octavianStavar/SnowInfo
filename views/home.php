@@ -29,14 +29,14 @@ $currentUser = User::getCurrentUser();
                 </div>
             </div>
             <div class="carousel-item">
-                <img src="<?php echo SITE_URL; ?>/public/images/carousel/bela-lac.jpg" alt="Bâlea Lac" class="d-block w-100">
+                <img src="<?php echo SITE_URL; ?>/public/images/carousel/balea.jpg" alt="Bâlea Lac" class="d-block w-100">
                 <div class="carousel-caption d-none d-md-block">
                     <h1>Pârtiile din Transilvania</h1>
                     <p>Stații de schi de nivel mondial</p>
                 </div>
             </div>
             <div class="carousel-item">
-                <img src="<?php echo SITE_URL; ?>/public/images/carousel/semenic.jpg" alt="Semenic" class="d-block w-100">
+                <img src="<?php echo SITE_URL; ?>/public/images/carousel/sinaia.jpg" alt="Sinaia" class="d-block w-100">
                 <div class="carousel-caption d-none d-md-block">
                     <h1>Aventuri în Munți</h1>
                     <p>Condiții meteo actualizate în timp real</p>
@@ -107,7 +107,7 @@ $currentUser = User::getCurrentUser();
                 </a>
             </div>
             <div class="col-md-6">
-                <img src="<?php echo SITE_URL; ?>/public/images/carousel/hero-image.jpg" alt="Pârtii România" class="img-fluid rounded shadow">
+                <img src="<?php echo SITE_URL; ?>/public/images/carousel/hero-image.avif" alt="Pârtii România" class="img-fluid rounded shadow">
             </div>
         </div>
     </div>
