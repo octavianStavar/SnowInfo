@@ -36,9 +36,17 @@ $galleryImages = $image->getGalleryImages();
         <?php else: ?>
             <div class="row g-4">
                 <?php foreach ($galleryImages as $img): ?>
+                    <?php
+                    // Determină calea imaginii (URL extern sau local)
+                    $imageSrc = $img['filename'];
+                    if (strpos($imageSrc, 'http') !== 0) {
+                        // Dacă nu începe cu http, e cale locală
+                        $imageSrc = SITE_URL . '/' . $imageSrc;
+                    }
+                    ?>
                     <div class="col-md-4 col-sm-6">
                         <div class="card shadow-sm h-100">
-                            <img src="<?php echo SITE_URL; ?>/public/images/<?php echo htmlspecialchars($img['filename']); ?>"
+                            <img src="<?php echo htmlspecialchars($imageSrc); ?>"
                                  class="card-img-top"
                                  alt="<?php echo htmlspecialchars($img['description'] ?? 'Imagine din galerie'); ?>"
                                  style="height: 250px; object-fit: cover;">
@@ -79,9 +87,15 @@ $galleryImages = $image->getGalleryImages();
                                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                                 </div>
                                 <div class="modal-body">
-                                    <img src="<?php echo SITE_URL; ?>/public/images/<?php echo htmlspecialchars($img['filename']); ?>"
+                                    <img src="<?php echo htmlspecialchars($imageSrc); ?>"
                                          class="img-fluid w-100"
                                          alt="<?php echo htmlspecialchars($img['description'] ?? 'Imagine'); ?>">
+                                    <?php if (isset($img['location']) && $img['location'] !== 'Diverse'): ?>
+                                        <p class="mt-3 text-center">
+                                            <i class="fas fa-map-marker-alt text-primary"></i>
+                                            <strong><?php echo htmlspecialchars($img['location']); ?></strong>
+                                        </p>
+                                    <?php endif; ?>
                                 </div>
                             </div>
                         </div>

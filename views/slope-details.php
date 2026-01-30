@@ -39,14 +39,22 @@ $images = $image->getImagesBySlope($slopeId);
             <!-- Imagini și Galerie -->
             <div class="col-md-8 mb-4">
                 <?php if (!empty($images)): ?>
-                    <div id="slopeCarousel" class="carousel slide rounded overflow-hidden shadow-lg mb-4" data-bs-ride="carousel">
+                    <div id="slopeCarousel" class="carousel slide shadow-lg mb-4" data-bs-ride="carousel" style="border-radius: 8px;">
                         <div class="carousel-inner">
                             <?php foreach ($images as $index => $img): ?>
+                                <?php
+                                // Determină calea imaginii
+                                $imageSrc = $img['filename'];
+                                if (strpos($imageSrc, 'http') !== 0) {
+                                    $imageSrc = SITE_URL . '/' . $imageSrc;
+                                }
+                                ?>
                                 <div class="carousel-item <?php echo $index === 0 ? 'active' : ''; ?>">
-                                    <img src="<?php echo SITE_URL; ?>/public/images/slopes/<?php echo htmlspecialchars($img['filename']); ?>"
-                                         alt="<?php echo htmlspecialchars($img['caption']); ?>" class="d-block w-100" style="height: 400px; object-fit: cover;">
-                                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50">
-                                        <p><?php echo htmlspecialchars($img['caption']); ?></p>
+                                    <img src="<?php echo htmlspecialchars($imageSrc); ?>"
+                                         alt="<?php echo htmlspecialchars($img['caption']); ?>"
+                                         class="d-block w-100">
+                                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded p-3">
+                                        <p class="mb-0"><?php echo htmlspecialchars($img['caption']); ?></p>
                                     </div>
                                 </div>
                             <?php endforeach; ?>
@@ -169,7 +177,7 @@ $images = $image->getImagesBySlope($slopeId);
                     <div class="card-body text-center">
                         <div class="mb-2">
                             <i class="fas fa-thermometer-half" style="font-size: 2rem; color: #ff6b6b;"></i>
-                            <p>-5Â°C</p>
+                            <p>-5°C</p>
                         </div>
                         <div class="mb-2">
                             <i class="fas fa-snowflake" style="font-size: 2rem; color: #74c0fc;"></i>

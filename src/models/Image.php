@@ -18,15 +18,16 @@ class Image {
     public function getGalleryImages() {
         try {
             $stmt = $this->pdo->prepare(
-                "SELECT id, filename, caption as description,
+                "SELECT i.id, i.filename, i.caption as description,
                  CASE
-                    WHEN slope_id IS NOT NULL THEN (SELECT name FROM slopes WHERE id = images.slope_id)
+                    WHEN i.slope_id IS NOT NULL THEN s.name
                     ELSE 'Diverse'
                  END as location,
-                 upload_date
-                 FROM images
-                 WHERE type = 'gallery' OR type = 'carousel'
-                 ORDER BY upload_date DESC"
+                 i.upload_date
+                 FROM images i
+                 LEFT JOIN slopes s ON i.slope_id = s.id
+                 WHERE i.type IN ('gallery', 'carousel', 'slope')
+                 ORDER BY i.upload_date DESC"
             );
             $stmt->execute();
             return $stmt->fetchAll();
