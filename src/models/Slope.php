@@ -107,7 +107,7 @@ class Slope {
             $stmt = $this->pdo->query(
                 "SELECT
                     COUNT(*) as total_slopes,
-                    SUM(CASE WHEN status = 'deschisă' THEN 1 ELSE 0 END) as open_slopes
+                    SUM(CASE WHEN status = 'Deschisă' THEN 1 ELSE 0 END) as open_slopes
                  FROM slopes"
             );
             return $stmt->fetch();

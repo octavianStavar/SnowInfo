@@ -49,7 +49,7 @@ if ($difficulty || $status || $location) {
                     <label for="status" class="form-label">Status</label>
                     <select name="status" id="status" class="form-select">
                         <option value="">Toate</option>
-                        <option value="deschisă" <?php echo $status === 'deschisă' ? 'selected' : ''; ?>>deschisă</option>
+                        <option value="Deschisă" <?php echo $status === 'Deschisă' ? 'selected' : ''; ?>>Deschisă</option>
                         <option value="Închisă" <?php echo $status === 'Închisă' ? 'selected' : ''; ?>>Închisă</option>
                         <option value="Parțial deschisă" <?php echo $status === 'Parțial deschisă' ? 'selected' : ''; ?>>Parțial deschisă</option>
                     </select>
@@ -112,7 +112,7 @@ if ($difficulty || $status || $location) {
                                 <td>
                                     <?php
                                     $status = $s['status'];
-                                    $statusClass = $status === 'deschisă' ? 'success' : ($status === 'Parțial deschisă' ? 'warning' : 'danger');
+                                    $statusClass = $status === 'Deschisă' ? 'success' : ($status === 'Parțial deschisă' ? 'warning' : 'danger');
                                     ?>
                                     <span class="badge bg-<?php echo $statusClass; ?>">
                                         <i class="fas fa-circle-notch"></i> <?php echo htmlspecialchars($status); ?>
